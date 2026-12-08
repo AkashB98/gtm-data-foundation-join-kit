@@ -1,0 +1,180 @@
+{
+  "accounts": 120,
+  "clean_contract": {
+    "blocked_reasons": [],
+    "fanout_rate": 0.0,
+    "max_fanout_rate": 0.02,
+    "max_orphan_rate": 0.02,
+    "orphan_rate": 0.0,
+    "publishable": true
+  },
+  "clean_kpis": {
+    "active_accounts": 107,
+    "billing_total_usd": 2299380,
+    "joined_rows": 120,
+    "nrr_proxy": 1.028529,
+    "pipeline_coverage": 0.8276,
+    "pipeline_total_usd": 4138000
+  },
+  "evals": [
+    {
+      "detail": "clean sources (120 accounts) identical across generations",
+      "id": "E1",
+      "name": "determinism",
+      "passed": true
+    },
+    {
+      "detail": {
+        "currency-skew": {
+          "found": 10,
+          "planted": 10
+        },
+        "grain-fan-out": {
+          "found": 12,
+          "planted": 12
+        },
+        "key-mismatch": {
+          "found": 10,
+          "planted": 10
+        }
+      },
+      "id": "E2",
+      "name": "exact planted recovery per class",
+      "passed": true
+    },
+    {
+      "detail": {
+        "currency-skew": {
+          "restored": true
+        },
+        "grain-fan-out": {
+          "restored": true
+        },
+        "key-mismatch": {
+          "restored": true
+        }
+      },
+      "id": "E3",
+      "name": "cleaning restores clean KPIs per class",
+      "passed": true
+    },
+    {
+      "detail": {
+        "currency-skew": {
+          "as_designed": true,
+          "distortion": -0.015472,
+          "distortion_pct": -1.5043,
+          "kpi": "nrr_proxy"
+        },
+        "grain-fan-out": {
+          "as_designed": true,
+          "distortion": 0.2756,
+          "distortion_pct": 33.3011,
+          "kpi": "pipeline_coverage"
+        },
+        "key-mismatch": {
+          "as_designed": true,
+          "distortion": -10,
+          "distortion_pct": -9.3458,
+          "kpi": "active_accounts"
+        }
+      },
+      "id": "E4",
+      "name": "distortion direction per class (fan-out inflates coverage)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "found_by_class": {
+          "currency-skew": 10,
+          "grain-fan-out": 12,
+          "key-mismatch": 10
+        },
+        "planted_by_class": {
+          "currency-skew": 10,
+          "grain-fan-out": 12,
+          "key-mismatch": 10
+        }
+      },
+      "id": "E5",
+      "name": "combined sources exact recovery + restoration",
+      "passed": true
+    },
+    {
+      "detail": {
+        "defect_classes": [
+          "key-mismatch",
+          "grain-fan-out",
+          "currency-skew"
+        ]
+      },
+      "id": "E6",
+      "name": "scope: exactly three defect classes",
+      "passed": true
+    },
+    {
+      "detail": {
+        "clean_publishable": true,
+        "cleaned_dirty_publishable": true,
+        "fanout_blocked": true,
+        "orphan_blocked": true
+      },
+      "id": "E7",
+      "name": "join contract gates publication",
+      "passed": true
+    },
+    {
+      "detail": {
+        "kpis": {
+          "active_accounts": 2,
+          "billing_total_usd": 30000,
+          "joined_rows": 3,
+          "nrr_proxy": 1.0,
+          "pipeline_coverage": 0.04,
+          "pipeline_total_usd": 200000
+        }
+      },
+      "id": "E8",
+      "name": "hand-checked KPI fixture",
+      "passed": true
+    }
+  ],
+  "impact_table": [
+    {
+      "defect_class": "key-mismatch",
+      "distortion": -10,
+      "distortion_pct": -9.3458,
+      "kpi": "active_accounts",
+      "value_cleaned": 107,
+      "value_with_defects": 97
+    },
+    {
+      "defect_class": "grain-fan-out",
+      "distortion": 0.2756,
+      "distortion_pct": 33.3011,
+      "kpi": "pipeline_coverage",
+      "value_cleaned": 0.8276,
+      "value_with_defects": 1.1032
+    },
+    {
+      "defect_class": "currency-skew",
+      "distortion": -0.015472,
+      "distortion_pct": -1.5043,
+      "kpi": "nrr_proxy",
+      "value_cleaned": 1.028529,
+      "value_with_defects": 1.013057
+    },
+    {
+      "defect_class": "all-three-combined",
+      "distortion": 0.2756,
+      "distortion_pct": 33.3011,
+      "kpi": "pipeline_coverage",
+      "value_cleaned": 0.8276,
+      "value_with_defects": 1.1032
+    }
+  ],
+  "kit": "gtm-data-foundation-join-kit",
+  "passed": 8,
+  "seed": 42,
+  "total": 8
+}
